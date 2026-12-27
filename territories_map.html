@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1fd7ec6e43ef1c6c5c998ec90dc502a4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<h3 align="center" style="font-size:18px">
+<b>Zephyrlink Fibre – Territory Distribution Across India</b>
+</h3>
+    
+<div style="
+position: fixed;
+bottom: 35px;
+left: 35px;
+width: 220px;
+background-color: white;
+border: 2px solid grey;
+z-index: 9999;
+padding: 10px;
+font-size: 13px;
+">
+<b>Map Legend</b><br><br>
+<span style="color:#0072B2;">●</span>
+Territory location<br>
+<br>
+<b>Circle size:</b><br>
+Larger circle = More households<br>
+Smaller circle = Fewer households<br>
+<br>
+<b>Tooltip:</b><br>
+Hover over marker for details.
+</div>
+    
+            <div class="folium-map" id="map_1fd7ec6e43ef1c6c5c998ec90dc502a4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1fd7ec6e43ef1c6c5c998ec90dc502a4 = L.map(
+                "map_1fd7ec6e43ef1c6c5c998ec90dc502a4",
+                {
+                    center: [22.5, 79.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c86a036bc28d4ef7b04a8afb172cb116 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c86a036bc28d4ef7b04a8afb172cb116.addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            var circle_marker_949d1439e53e89addf8f9580b49f7c9d = L.circleMarker(
+                [19.0929, 72.9263],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.6591925128346, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_949d1439e53e89addf8f9580b49f7c9d.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T001<br>Households: 373.2k<br>Customers: 1,147
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5057b82dcc318c0e8c2a458440f45ff6 = L.circleMarker(
+                [19.0926, 72.9206],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.69922677330518, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5057b82dcc318c0e8c2a458440f45ff6.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T002<br>Households: 376.3k<br>Customers: 1,158
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de8858c09f86ab1f8017f0f2d398af75 = L.circleMarker(
+                [19.0771, 72.9124],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.068457101577723, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_de8858c09f86ab1f8017f0f2d398af75.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T003<br>Households: 260.4k<br>Customers: 841
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f63e93ede3b2a34037b92544078b580 = L.circleMarker(
+                [19.045, 72.8229],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.17196816392207, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8f63e93ede3b2a34037b92544078b580.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T004<br>Households: 336.5k<br>Customers: 1,048
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c19526859df6415c8c12f008e00a446 = L.circleMarker(
+                [19.1138, 72.8841],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.763452258294706, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8c19526859df6415c8c12f008e00a446.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T005<br>Households: 381.3k<br>Customers: 1,029
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df71c7a198dacd3fa00b65b7f14261bb = L.circleMarker(
+                [19.0351, 72.911],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.760707733967616, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_df71c7a198dacd3fa00b65b7f14261bb.bindTooltip(
+                `<div>
+                     City: Mumbai<br>State: Maharashtra<br>Territory: T006<br>Households: 307.0k<br>Customers: 851
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33af195ccdf3f2bf6a147d28eb6a5558 = L.circleMarker(
+                [28.6535, 77.1109],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.96419413859206, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_33af195ccdf3f2bf6a147d28eb6a5558.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T007<br>Households: 194.0k<br>Customers: 638
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2aa5eb7f1a2d1c7b0c3279fe16f53a9f = L.circleMarker(
+                [28.7401, 77.1432],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.290404652692469, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2aa5eb7f1a2d1c7b0c3279fe16f53a9f.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T008<br>Households: 212.6k<br>Customers: 786
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f763d70fd22375b5c6b67231495d77b2 = L.circleMarker(
+                [28.7582, 77.1487],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.74807673338695, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f763d70fd22375b5c6b67231495d77b2.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T009<br>Households: 380.1k<br>Customers: 992
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4eb2ae0979396c6bb29262c0ff8a79a8 = L.circleMarker(
+                [28.7072, 77.0942],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.85393322486001, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_4eb2ae0979396c6bb29262c0ff8a79a8.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T010<br>Households: 388.4k<br>Customers: 1,360
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45d68f9ab2b9e1fb4474ff77c6c841e6 = L.circleMarker(
+                [28.6885, 77.1101],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.014050162059132, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_45d68f9ab2b9e1fb4474ff77c6c841e6.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T011<br>Households: 256.9k<br>Customers: 868
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c42402b6e954f5854d1db549a91594ff = L.circleMarker(
+                [28.7144, 77.0431],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.182297965730655, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c42402b6e954f5854d1db549a91594ff.bindTooltip(
+                `<div>
+                     City: Delhi<br>State: Delhi<br>Territory: T012<br>Households: 267.8k<br>Customers: 1,001
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2687fb53779285701ebc4aeddf7cfd66 = L.circleMarker(
+                [12.9534, 77.5752],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.800735254367722, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2687fb53779285701ebc4aeddf7cfd66.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T013<br>Households: 185.0k<br>Customers: 582
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49f8bc5fc6bc98065d2f4746fbdd27b9 = L.circleMarker(
+                [13.018, 77.5773],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.673417183188162, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_49f8bc5fc6bc98065d2f4746fbdd27b9.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T014<br>Households: 374.3k<br>Customers: 1,303
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ed0ee70f21c4becc5daeceda4994783 = L.circleMarker(
+                [12.9567, 77.6415],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.442452250383178, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8ed0ee70f21c4becc5daeceda4994783.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T015<br>Households: 285.1k<br>Customers: 834
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb93e6e462d5e71106d88f61e82e960a = L.circleMarker(
+                [13.0222, 77.5775],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.43795528703119, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_eb93e6e462d5e71106d88f61e82e960a.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T016<br>Households: 356.3k<br>Customers: 1,123
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_273be23ea7707a3c0b0367394a468add = L.circleMarker(
+                [13.0242, 77.5381],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.148770409186143, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_273be23ea7707a3c0b0367394a468add.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T017<br>Households: 334.8k<br>Customers: 1,268
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5850fbff3aed6e17e6018ff9784df14 = L.circleMarker(
+                [12.9697, 77.5421],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.165891430938652, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a5850fbff3aed6e17e6018ff9784df14.bindTooltip(
+                `<div>
+                     City: Bengaluru<br>State: Karnataka<br>Territory: T018<br>Households: 205.4k<br>Customers: 735
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_93685ea6b647a99c9580b8d7e518f53b = L.circleMarker(
+                [17.373, 78.453],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.207634840916957, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_93685ea6b647a99c9580b8d7e518f53b.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T019<br>Households: 207.8k<br>Customers: 730
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c95598d3623fc0657228e0c0e0709ad6 = L.circleMarker(
+                [17.3601, 78.4781],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.762087348130012, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c95598d3623fc0657228e0c0e0709ad6.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T020<br>Households: 241.0k<br>Customers: 909
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6f01fbb511e3e0101f60636261a2e6e = L.circleMarker(
+                [17.373, 78.4841],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.756478372643548, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d6f01fbb511e3e0101f60636261a2e6e.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T021<br>Households: 182.6k<br>Customers: 269
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_861932ab0ca5a12e606e7c2fffb6aaa2 = L.circleMarker(
+                [17.4424, 78.4901],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.216832427683602, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_861932ab0ca5a12e606e7c2fffb6aaa2.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T022<br>Households: 339.8k<br>Customers: 1,373
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3f44a1682bcfb07229f3b907723eac0 = L.circleMarker(
+                [17.3409, 78.5131],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.862943974709396, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d3f44a1682bcfb07229f3b907723eac0.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T023<br>Households: 188.4k<br>Customers: 539
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17726cd15c30ebe7824c171d42476ca5 = L.circleMarker(
+                [17.4283, 78.5106],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.754031209635412, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_17726cd15c30ebe7824c171d42476ca5.bindTooltip(
+                `<div>
+                     City: Hyderabad<br>State: Telangana<br>Territory: T024<br>Households: 240.5k<br>Customers: 993
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7bd006bcc21f9323a6b22728afd9171 = L.circleMarker(
+                [13.0922, 80.2619],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.427353817482402, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f7bd006bcc21f9323a6b22728afd9171.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T025<br>Households: 355.5k<br>Customers: 738
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8579e01924faa92de16f56c12439a41 = L.circleMarker(
+                [13.1118, 80.2189],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.67987603226405, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a8579e01924faa92de16f56c12439a41.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T026<br>Households: 374.8k<br>Customers: 1,403
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc4eb31e4f80771028c3a3edc35e235f = L.circleMarker(
+                [13.0646, 80.2205],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.795218907437787, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_cc4eb31e4f80771028c3a3edc35e235f.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T027<br>Households: 184.7k<br>Customers: 616
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10677c1546ac29d6bfc10241333a83be = L.circleMarker(
+                [13.0513, 80.2538],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.148770409186143, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_10677c1546ac29d6bfc10241333a83be.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T028<br>Households: 334.8k<br>Customers: 1,194
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85ccf2a269d5083cc3e2caa426c3e007 = L.circleMarker(
+                [13.0443, 80.3093],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.919911615668448, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_85ccf2a269d5083cc3e2caa426c3e007.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T029<br>Households: 250.9k<br>Customers: 621
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_699a9a48b366ceb359f7fad852f63eb9 = L.circleMarker(
+                [13.1086, 80.27],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.461765163012661, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_699a9a48b366ceb359f7fad852f63eb9.bindTooltip(
+                `<div>
+                     City: Chennai<br>State: Tamil Nadu<br>Territory: T030<br>Households: 358.1k<br>Customers: 1,334
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29751675a7a2609befd0353ce1d98936 = L.circleMarker(
+                [22.5773, 88.3647],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.6599608354090165, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_29751675a7a2609befd0353ce1d98936.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T031<br>Households: 234.7k<br>Customers: 600
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b378bf959c899ada7fb8cd131665c2c2 = L.circleMarker(
+                [22.5456, 88.3519],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.416740412690583, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b378bf959c899ada7fb8cd131665c2c2.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T032<br>Households: 354.7k<br>Customers: 680
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e8dce543a3561539c5cfd912bf8b8c77 = L.circleMarker(
+                [22.6281, 88.3767],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.560081775310328, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e8dce543a3561539c5cfd912bf8b8c77.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T033<br>Households: 293.1k<br>Customers: 724
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf248e38155724a5c1d376b7953ac49a = L.circleMarker(
+                [22.5826, 88.3156],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.996874389409903, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_cf248e38155724a5c1d376b7953ac49a.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T034<br>Households: 255.8k<br>Customers: 702
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c42193c2662331335e627d63eac064ed = L.circleMarker(
+                [22.5454, 88.3924],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.208227579691002, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c42193c2662331335e627d63eac064ed.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T035<br>Households: 269.5k<br>Customers: 871
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2735d784bf9026f458e86803e5c8393 = L.circleMarker(
+                [22.5222, 88.3263],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.247413331665305, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b2735d784bf9026f458e86803e5c8393.bindTooltip(
+                `<div>
+                     City: Kolkata<br>State: West Bengal<br>Territory: T036<br>Households: 210.1k<br>Customers: 646
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f19e7c733ff510e931e6b5a4105ad776 = L.circleMarker(
+                [18.5053, 73.8375],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.447221813845593, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f19e7c733ff510e931e6b5a4105ad776.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T037<br>Households: 357.0k<br>Customers: 1,478
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c956ebfe8a8bbb2eaea2728ce8325522 = L.circleMarker(
+                [18.533, 73.8324],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.574628703771558, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c956ebfe8a8bbb2eaea2728ce8325522.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T038<br>Households: 229.5k<br>Customers: 1,086
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da2fb682dc127e005271d83852152674 = L.circleMarker(
+                [18.5171, 73.8073],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.607562027351469, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_da2fb682dc127e005271d83852152674.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T039<br>Households: 231.5k<br>Customers: 809
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39ccd5391d70dec6bdf3f17163466da7 = L.circleMarker(
+                [18.558, 73.857],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.50499833444352, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_39ccd5391d70dec6bdf3f17163466da7.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T040<br>Households: 225.3k<br>Customers: 802
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40093f86b735d4547a8ae2b7578b41b0 = L.circleMarker(
+                [18.4666, 73.8139],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.042076846188428, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_40093f86b735d4547a8ae2b7578b41b0.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T041<br>Households: 258.7k<br>Customers: 695
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb7ddfc5a9dc185e0095b551f1cd0781 = L.circleMarker(
+                [18.4676, 73.8946],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.468368391650168, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fb7ddfc5a9dc185e0095b551f1cd0781.bindTooltip(
+                `<div>
+                     City: Pune<br>State: Maharashtra<br>Territory: T042<br>Households: 358.6k<br>Customers: 1,153
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1bea4c51aefdba78ccaeee0bb18ee3a = L.circleMarker(
+                [22.9747, 72.5278],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.59796487548071, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a1bea4c51aefdba78ccaeee0bb18ee3a.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T043<br>Households: 295.7k<br>Customers: 717
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4d5b52400c46a3dd191f8ab6af79e78 = L.circleMarker(
+                [22.9682, 72.6017],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.916754385478938, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c4d5b52400c46a3dd191f8ab6af79e78.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T044<br>Households: 250.7k<br>Customers: 1,036
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92046fe19ed0acb734d7b96b2b4cf113 = L.circleMarker(
+                [22.9702, 72.5842],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.06228448019593, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_92046fe19ed0acb734d7b96b2b4cf113.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T045<br>Households: 328.5k<br>Customers: 1,046
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73c94ccff1813c8a325cb67e569e719b = L.circleMarker(
+                [22.976, 72.584],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.918333157931662, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_73c94ccff1813c8a325cb67e569e719b.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T046<br>Households: 250.8k<br>Customers: 810
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_320b7bfd1239d1034d179ea5af6e0ae3 = L.circleMarker(
+                [23.0401, 72.5974],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.016651263079881, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_320b7bfd1239d1034d179ea5af6e0ae3.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T047<br>Households: 325.2k<br>Customers: 825
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65bc059f4d50f51dfbc9a6c73ac59220 = L.circleMarker(
+                [22.9954, 72.5844],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.242237223399963, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_65bc059f4d50f51dfbc9a6c73ac59220.bindTooltip(
+                `<div>
+                     City: Ahmedabad<br>State: Gujarat<br>Territory: T048<br>Households: 209.8k<br>Customers: 698
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b836b77444ce639106c5a7f9ba30a04c = L.circleMarker(
+                [26.9078, 75.7667],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3006848993775915, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b836b77444ce639106c5a7f9ba30a04c.bindTooltip(
+                `<div>
+                     City: Jaipur<br>State: Rajasthan<br>Territory: T049<br>Households: 213.2k<br>Customers: 786
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_543e0d6e719c76f823c2b0a980902339 = L.circleMarker(
+                [26.883, 75.8088],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.148426400264607, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_543e0d6e719c76f823c2b0a980902339.bindTooltip(
+                `<div>
+                     City: Jaipur<br>State: Rajasthan<br>Territory: T050<br>Households: 204.4k<br>Customers: 667
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f8709893dec086f817c30bb137b085a = L.circleMarker(
+                [26.8806, 75.8375],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.969576744681129, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_4f8709893dec086f817c30bb137b085a.bindTooltip(
+                `<div>
+                     City: Jaipur<br>State: Rajasthan<br>Territory: T051<br>Households: 194.3k<br>Customers: 854
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_129dd40cde1e7d14bff2f6a21e31c9a2 = L.circleMarker(
+                [26.8527, 75.8397],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.392563831310488, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_129dd40cde1e7d14bff2f6a21e31c9a2.bindTooltip(
+                `<div>
+                     City: Jaipur<br>State: Rajasthan<br>Territory: T052<br>Households: 218.6k<br>Customers: 628
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de09068fcd20cba2783ac2c1ef22f2d2 = L.circleMarker(
+                [21.1658, 72.884],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.730527468185536, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_de09068fcd20cba2783ac2c1ef22f2d2.bindTooltip(
+                `<div>
+                     City: Surat<br>State: Gujarat<br>Territory: T053<br>Households: 181.2k<br>Customers: 569
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7eeff4336a29f53adc6ced1a8598ffba = L.circleMarker(
+                [21.1774, 72.856],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.866585760041158, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_7eeff4336a29f53adc6ced1a8598ffba.bindTooltip(
+                `<div>
+                     City: Surat<br>State: Gujarat<br>Territory: T054<br>Households: 188.6k<br>Customers: 746
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b10e5b7ba1f1ff4d6f36f55872ff4ff2 = L.circleMarker(
+                [21.2253, 72.8419],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.40138871032256, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b10e5b7ba1f1ff4d6f36f55872ff4ff2.bindTooltip(
+                `<div>
+                     City: Surat<br>State: Gujarat<br>Territory: T055<br>Households: 116.7k<br>Customers: 549
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05615cad284f15e425f7ffa0bf4243ea = L.circleMarker(
+                [21.2293, 72.83],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_05615cad284f15e425f7ffa0bf4243ea.bindTooltip(
+                `<div>
+                     City: Surat<br>State: Gujarat<br>Territory: T056<br>Households: 108.0k<br>Customers: 389
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41c37cac26eb3cff864d123358f49729 = L.circleMarker(
+                [26.9039, 80.9502],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872044819411468, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_41c37cac26eb3cff864d123358f49729.bindTooltip(
+                `<div>
+                     City: Lucknow<br>State: Uttar Pradesh<br>Territory: T057<br>Households: 188.9k<br>Customers: 608
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_905a4355a22e1207eaad90848b798582 = L.circleMarker(
+                [26.809, 80.9769],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4198708471697, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_905a4355a22e1207eaad90848b798582.bindTooltip(
+                `<div>
+                     City: Lucknow<br>State: Uttar Pradesh<br>Territory: T058<br>Households: 117.5k<br>Customers: 435
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbc5006497a154bbcfca5e9a3773de5d = L.circleMarker(
+                [26.8251, 80.9655],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.422176684690384, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fbc5006497a154bbcfca5e9a3773de5d.bindTooltip(
+                `<div>
+                     City: Lucknow<br>State: Uttar Pradesh<br>Territory: T059<br>Households: 117.6k<br>Customers: 414
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbea643e0fed7af53bc480e568768b45 = L.circleMarker(
+                [26.8033, 80.8902],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.855654600401044, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bbea643e0fed7af53bc480e568768b45.bindTooltip(
+                `<div>
+                     City: Lucknow<br>State: Uttar Pradesh<br>Territory: T060<br>Households: 188.0k<br>Customers: 357
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b75e923baa0712ab3afafaa88b476a4 = L.circleMarker(
+                [26.4123, 80.3305],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3595708783446465, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0b75e923baa0712ab3afafaa88b476a4.bindTooltip(
+                `<div>
+                     City: Kanpur<br>State: Uttar Pradesh<br>Territory: T061<br>Households: 114.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97cc0fdadee207b47f169c7c1cc38c4f = L.circleMarker(
+                [26.469, 80.3667],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.29285308902091, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_97cc0fdadee207b47f169c7c1cc38c4f.bindTooltip(
+                `<div>
+                     City: Kanpur<br>State: Uttar Pradesh<br>Territory: T062<br>Households: 158.4k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e78f2b0f74dd4ab225a776d946a1e329 = L.circleMarker(
+                [26.4117, 80.3834],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.902897942168926, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e78f2b0f74dd4ab225a776d946a1e329.bindTooltip(
+                `<div>
+                     City: Kanpur<br>State: Uttar Pradesh<br>Territory: T063<br>Households: 190.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04827249700d53add27f2c1207adf9e5 = L.circleMarker(
+                [26.4629, 80.3748],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.28441103624614, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_04827249700d53add27f2c1207adf9e5.bindTooltip(
+                `<div>
+                     City: Kanpur<br>State: Uttar Pradesh<br>Territory: T064<br>Households: 111.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2e6d949812479c20a7bc74f32d6e613 = L.circleMarker(
+                [21.1209, 79.118],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.214568594171102, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e2e6d949812479c20a7bc74f32d6e613.bindTooltip(
+                `<div>
+                     City: Nagpur<br>State: Maharashtra<br>Territory: T065<br>Households: 208.2k<br>Customers: 441
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f66ba5d740dd7d11fa829aebeb3bb432 = L.circleMarker(
+                [21.1373, 79.1154],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2701992372205435, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f66ba5d740dd7d11fa829aebeb3bb432.bindTooltip(
+                `<div>
+                     City: Nagpur<br>State: Maharashtra<br>Territory: T066<br>Households: 111.1k<br>Customers: 415
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7df5b183a209cc5e7b4e9ddcb720c53a = L.circleMarker(
+                [21.1264, 79.1435],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.14052526498995, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_7df5b183a209cc5e7b4e9ddcb720c53a.bindTooltip(
+                `<div>
+                     City: Nagpur<br>State: Maharashtra<br>Territory: T067<br>Households: 105.7k<br>Customers: 472
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_577d60196d2065752a4941ac575b89f7 = L.circleMarker(
+                [21.1758, 79.0395],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.2405110316883015, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_577d60196d2065752a4941ac575b89f7.bindTooltip(
+                `<div>
+                     City: Nagpur<br>State: Maharashtra<br>Territory: T068<br>Households: 209.7k<br>Customers: 557
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51f0dce5730c40e6cc318dacbe37f2aa = L.circleMarker(
+                [22.6607, 75.9128],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.911852501542981, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_51f0dce5730c40e6cc318dacbe37f2aa.bindTooltip(
+                `<div>
+                     City: Indore<br>State: Madhya Pradesh<br>Territory: T069<br>Households: 139.8k<br>Customers: 438
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4acb3b3483ae63c9825d415d01876177 = L.circleMarker(
+                [22.7552, 75.8038],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.090486584149215, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_4acb3b3483ae63c9825d415d01876177.bindTooltip(
+                `<div>
+                     City: Indore<br>State: Madhya Pradesh<br>Territory: T070<br>Households: 201.1k<br>Customers: 597
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f3c789c9291e488cbc47ed02d74e612 = L.circleMarker(
+                [22.6817, 75.8039],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.40117176773128, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5f3c789c9291e488cbc47ed02d74e612.bindTooltip(
+                `<div>
+                     City: Indore<br>State: Madhya Pradesh<br>Territory: T071<br>Households: 163.9k<br>Customers: 414
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e865e2db6bc80f188b234998a2d38864 = L.circleMarker(
+                [22.7086, 75.8404],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.517284710675145, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e865e2db6bc80f188b234998a2d38864.bindTooltip(
+                `<div>
+                     City: Indore<br>State: Madhya Pradesh<br>Territory: T072<br>Households: 169.9k<br>Customers: 434
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab6e0a79f29c60fea046d671a790539d = L.circleMarker(
+                [19.2236, 72.9923],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.947221442385614, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ab6e0a79f29c60fea046d671a790539d.bindTooltip(
+                `<div>
+                     City: Thane<br>State: Maharashtra<br>Territory: T073<br>Households: 97.9k<br>Customers: 338
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53153092768c7234cb656e68f016956d = L.circleMarker(
+                [19.1637, 73.0287],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.040951640225915, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_53153092768c7234cb656e68f016956d.bindTooltip(
+                `<div>
+                     City: Thane<br>State: Maharashtra<br>Territory: T074<br>Households: 198.3k<br>Customers: 905
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16b71d2d154a3372b5ff58bba735da03 = L.circleMarker(
+                [19.1947, 73.0184],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3569694847810805, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_16b71d2d154a3372b5ff58bba735da03.bindTooltip(
+                `<div>
+                     City: Thane<br>State: Maharashtra<br>Territory: T075<br>Households: 216.5k<br>Customers: 444
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d504610125eadd8e60481a78164d146c = L.circleMarker(
+                [19.2601, 73.0095],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.676706791793989, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d504610125eadd8e60481a78164d146c.bindTooltip(
+                `<div>
+                     City: Thane<br>State: Maharashtra<br>Territory: T076<br>Households: 128.9k<br>Customers: 442
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3161e08e6cfaad494c91258ddb90a9fd = L.circleMarker(
+                [23.2284, 77.3964],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.354904294196116, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3161e08e6cfaad494c91258ddb90a9fd.bindTooltip(
+                `<div>
+                     City: Bhopal<br>State: Madhya Pradesh<br>Territory: T077<br>Households: 114.7k<br>Customers: 367
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eade6bde0afeb6101dfe2d1119f9645c = L.circleMarker(
+                [23.2508, 77.3767],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.557438524302, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_eade6bde0afeb6101dfe2d1119f9645c.bindTooltip(
+                `<div>
+                     City: Bhopal<br>State: Madhya Pradesh<br>Territory: T078<br>Households: 172.0k<br>Customers: 504
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06fa680e63f63252aabadd33d6cbf20d = L.circleMarker(
+                [23.201, 77.4306],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.292119033586876, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_06fa680e63f63252aabadd33d6cbf20d.bindTooltip(
+                `<div>
+                     City: Bhopal<br>State: Madhya Pradesh<br>Territory: T079<br>Households: 212.7k<br>Customers: 733
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_385cc499380e7195f15c7ca0ee88bab6 = L.circleMarker(
+                [23.2149, 77.3739],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.642665127793212, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_385cc499380e7195f15c7ca0ee88bab6.bindTooltip(
+                `<div>
+                     City: Bhopal<br>State: Madhya Pradesh<br>Territory: T080<br>Households: 176.5k<br>Customers: 576
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe3341b38957fc3f962ea97a21c68f0e = L.circleMarker(
+                [17.7049, 83.227],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.234981956669963, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fe3341b38957fc3f962ea97a21c68f0e.bindTooltip(
+                `<div>
+                     City: Visakhapatnam<br>State: Andhra Pradesh<br>Territory: T081<br>Households: 155.5k<br>Customers: 334
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1291168de6894148c5fefa284678fd8 = L.circleMarker(
+                [17.6636, 83.1902],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.004997502496879, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c1291168de6894148c5fefa284678fd8.bindTooltip(
+                `<div>
+                     City: Visakhapatnam<br>State: Andhra Pradesh<br>Territory: T082<br>Households: 100.2k<br>Customers: 213
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9c54c535cbaa52128f360564204b53b = L.circleMarker(
+                [17.7398, 83.2293],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.286775955154521, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a9c54c535cbaa52128f360564204b53b.bindTooltip(
+                `<div>
+                     City: Visakhapatnam<br>State: Andhra Pradesh<br>Territory: T083<br>Households: 111.8k<br>Customers: 89
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14fdcdea9798c9788c919830e940d49f = L.circleMarker(
+                [17.6966, 83.1756],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.018720794321664, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_14fdcdea9798c9788c919830e940d49f.bindTooltip(
+                `<div>
+                     City: Visakhapatnam<br>State: Andhra Pradesh<br>Territory: T084<br>Households: 144.9k<br>Customers: 346
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_115dbeff215ce94c7b7f1465cedc0d70 = L.circleMarker(
+                [25.5358, 85.1132],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.591661399070799, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_115dbeff215ce94c7b7f1465cedc0d70.bindTooltip(
+                `<div>
+                     City: Patna<br>State: Bihar<br>Territory: T085<br>Households: 173.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a0973748e6b3b3038a94f98c5d280a3 = L.circleMarker(
+                [25.5447, 85.1568],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.093028803476971, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_9a0973748e6b3b3038a94f98c5d280a3.bindTooltip(
+                `<div>
+                     City: Patna<br>State: Bihar<br>Territory: T086<br>Households: 148.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_27d99ca88d39b5139f4f302313644408 = L.circleMarker(
+                [25.6406, 85.1976],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.111610225539643, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_27d99ca88d39b5139f4f302313644408.bindTooltip(
+                `<div>
+                     City: Patna<br>State: Bihar<br>Territory: T087<br>Households: 202.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1065c10c3f6770b80f47063c22807e4 = L.circleMarker(
+                [25.5532, 85.1191],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.839938016132025, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d1065c10c3f6770b80f47063c22807e4.bindTooltip(
+                `<div>
+                     City: Patna<br>State: Bihar<br>Territory: T088<br>Households: 93.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_502f4e73b70c72d1fce7d60f488054b8 = L.circleMarker(
+                [22.314, 73.1882],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.186520991955976, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_502f4e73b70c72d1fce7d60f488054b8.bindTooltip(
+                `<div>
+                     City: Vadodara<br>State: Gujarat<br>Territory: T089<br>Households: 107.6k<br>Customers: 258
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_824c2b62ac3346bd611638637e20e468 = L.circleMarker(
+                [22.3358, 73.2008],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.901530373260988, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_824c2b62ac3346bd611638637e20e468.bindTooltip(
+                `<div>
+                     City: Vadodara<br>State: Gujarat<br>Territory: T090<br>Households: 96.1k<br>Customers: 232
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7cf76ee7395750be299fd35cdea80a0 = L.circleMarker(
+                [22.3322, 73.1373],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.8554093545240855, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b7cf76ee7395750be299fd35cdea80a0.bindTooltip(
+                `<div>
+                     City: Vadodara<br>State: Gujarat<br>Territory: T091<br>Households: 94.3k<br>Customers: 225
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b8a83181100bd404565651481222e75 = L.circleMarker(
+                [22.2651, 73.1416],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.119640512317697, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_6b8a83181100bd404565651481222e75.bindTooltip(
+                `<div>
+                     City: Vadodara<br>State: Gujarat<br>Territory: T092<br>Households: 149.8k<br>Customers: 363
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11508f47d56296a53789cbfe4468d0d6 = L.circleMarker(
+                [28.7136, 77.4972],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.322909257938405, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_11508f47d56296a53789cbfe4468d0d6.bindTooltip(
+                `<div>
+                     City: Ghaziabad<br>State: Uttar Pradesh<br>Territory: T093<br>Households: 214.5k<br>Customers: 607
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b10f09deebb6f542e07ee4c01e8cded = L.circleMarker(
+                [28.6813, 77.4334],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.486524493131896, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_9b10f09deebb6f542e07ee4c01e8cded.bindTooltip(
+                `<div>
+                     City: Ghaziabad<br>State: Uttar Pradesh<br>Territory: T094<br>Households: 168.3k<br>Customers: 595
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_813c5eb59ee5e0eeade979ab9bbbca5d = L.circleMarker(
+                [28.6411, 77.4017],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.012487006222965, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_813c5eb59ee5e0eeade979ab9bbbca5d.bindTooltip(
+                `<div>
+                     City: Ghaziabad<br>State: Uttar Pradesh<br>Territory: T095<br>Households: 144.6k<br>Customers: 513
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a94467b9024b4e737e2d9306179b110 = L.circleMarker(
+                [28.6605, 77.42],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.852834223420372, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2a94467b9024b4e737e2d9306179b110.bindTooltip(
+                `<div>
+                     City: Ghaziabad<br>State: Uttar Pradesh<br>Territory: T096<br>Households: 94.2k<br>Customers: 311
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6894d7f22a54165e31c33cae507ded9c = L.circleMarker(
+                [30.8568, 75.8567],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.833095233235953, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_6894d7f22a54165e31c33cae507ded9c.bindTooltip(
+                `<div>
+                     City: Ludhiana<br>State: Punjab<br>Territory: T097<br>Households: 136.1k<br>Customers: 358
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e128cf96fd6f7be2346080ad07f3bbe8 = L.circleMarker(
+                [30.9221, 75.8341],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.191338940966964, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e128cf96fd6f7be2346080ad07f3bbe8.bindTooltip(
+                `<div>
+                     City: Ludhiana<br>State: Punjab<br>Territory: T098<br>Households: 107.8k<br>Customers: 103
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_153b0e627572ae3dd4f0a1671b808f97 = L.circleMarker(
+                [30.8819, 75.8846],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.7767986542319525, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_153b0e627572ae3dd4f0a1671b808f97.bindTooltip(
+                `<div>
+                     City: Ludhiana<br>State: Punjab<br>Territory: T099<br>Households: 183.7k<br>Customers: 376
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11f07f9685e26565f61d9e44b5b9d0ca = L.circleMarker(
+                [30.9454, 75.8509],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.389805191284746, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_11f07f9685e26565f61d9e44b5b9d0ca.bindTooltip(
+                `<div>
+                     City: Ludhiana<br>State: Punjab<br>Territory: T100<br>Households: 116.2k<br>Customers: 254
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5ade8b553f5566c21cd0a08caff9f91 = L.circleMarker(
+                [27.1276, 78.0134],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.236888389110465, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e5ade8b553f5566c21cd0a08caff9f91.bindTooltip(
+                `<div>
+                     City: Agra<br>State: Uttar Pradesh<br>Territory: T101<br>Households: 109.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae7fa805716588deb446d59f176cb5df = L.circleMarker(
+                [27.2263, 78.0133],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.682413907377263, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ae7fa805716588deb446d59f176cb5df.bindTooltip(
+                `<div>
+                     City: Agra<br>State: Uttar Pradesh<br>Territory: T102<br>Households: 87.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58a3fca10ff042abe6ad7a45bfc5b114 = L.circleMarker(
+                [19.9783, 73.828],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_58a3fca10ff042abe6ad7a45bfc5b114.bindTooltip(
+                `<div>
+                     City: Nashik<br>State: Maharashtra<br>Territory: T103<br>Households: 64.0k<br>Customers: 144
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f3d5733d75d551eccebdd9c245c5609 = L.circleMarker(
+                [19.9718, 73.788],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.046603514059662, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_9f3d5733d75d551eccebdd9c245c5609.bindTooltip(
+                `<div>
+                     City: Nashik<br>State: Maharashtra<br>Territory: T104<br>Households: 65.5k<br>Customers: 154
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0dac01e0ad9f032a42787c7ec6e39f2b = L.circleMarker(
+                [28.4554, 77.3453],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.596194077712559, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0dac01e0ad9f032a42787c7ec6e39f2b.bindTooltip(
+                `<div>
+                     City: Faridabad<br>State: Haryana<br>Territory: T105<br>Households: 84.5k<br>Customers: 151
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2db3b18147fa5fe08bf208ee36e2efbe = L.circleMarker(
+                [28.4, 77.269],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.341658669218482, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2db3b18147fa5fe08bf208ee36e2efbe.bindTooltip(
+                `<div>
+                     City: Faridabad<br>State: Haryana<br>Territory: T106<br>Households: 75.4k<br>Customers: 319
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bce36a9d0bdab52dad5a4fc6efe0b0cd = L.circleMarker(
+                [28.9974, 77.7244],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.590751572455212, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bce36a9d0bdab52dad5a4fc6efe0b0cd.bindTooltip(
+                `<div>
+                     City: Meerut<br>State: Uttar Pradesh<br>Territory: T107<br>Households: 84.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a784cf65fbee41fbd789d3b4bee0285 = L.circleMarker(
+                [29.0232, 77.693],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.356030302924901, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5a784cf65fbee41fbd789d3b4bee0285.bindTooltip(
+                `<div>
+                     City: Meerut<br>State: Uttar Pradesh<br>Territory: T108<br>Households: 75.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc502de87812c1fd51884b3de0f87d34 = L.circleMarker(
+                [22.3244, 70.748],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.878524367060187, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fc502de87812c1fd51884b3de0f87d34.bindTooltip(
+                `<div>
+                     City: Rajkot<br>State: Gujarat<br>Territory: T109<br>Households: 95.2k<br>Customers: 253
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0344130cab849a70a191fbe361c25752 = L.circleMarker(
+                [22.2958, 70.7591],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.404543109109048, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0344130cab849a70a191fbe361c25752.bindTooltip(
+                `<div>
+                     City: Rajkot<br>State: Gujarat<br>Territory: T110<br>Households: 77.6k<br>Customers: 350
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1082233f36cebec3c4b9cc8cc9ecc713 = L.circleMarker(
+                [25.2652, 82.9831],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.650268809434569, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_1082233f36cebec3c4b9cc8cc9ecc713.bindTooltip(
+                `<div>
+                     City: Varanasi<br>State: Uttar Pradesh<br>Territory: T111<br>Households: 86.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb37470adf00ef4a49815e6d528d001f = L.circleMarker(
+                [25.3447, 83.0234],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.282045058497703, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bb37470adf00ef4a49815e6d528d001f.bindTooltip(
+                `<div>
+                     City: Varanasi<br>State: Uttar Pradesh<br>Territory: T112<br>Households: 111.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec8924e818f7c907fbae0172866cfea2 = L.circleMarker(
+                [34.0507, 74.8458],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.957317823178175, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ec8924e818f7c907fbae0172866cfea2.bindTooltip(
+                `<div>
+                     City: Srinagar<br>State: Jammu and Kashmir<br>Territory: T113<br>Households: 98.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38686d46784752578ddff8ec8f7ce66b = L.circleMarker(
+                [34.0364, 74.8406],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.788005847949645, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_38686d46784752578ddff8ec8f7ce66b.bindTooltip(
+                `<div>
+                     City: Srinagar<br>State: Jammu and Kashmir<br>Territory: T114<br>Households: 91.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f4f261e0bf421bae2924e5fb4053671 = L.circleMarker(
+                [23.793, 86.3834],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.162363799656123, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3f4f261e0bf421bae2924e5fb4053671.bindTooltip(
+                `<div>
+                     City: Dhanbad<br>State: Jharkhand<br>Territory: T115<br>Households: 106.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fcc93112cbaa8a3eb354788f56fa5518 = L.circleMarker(
+                [23.8115, 86.3958],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.364630568559039, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fcc93112cbaa8a3eb354788f56fa5518.bindTooltip(
+                `<div>
+                     City: Dhanbad<br>State: Jharkhand<br>Territory: T116<br>Households: 76.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de237590b6091746482d94fe084e89bb = L.circleMarker(
+                [31.649, 74.8595],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.042320894191484, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_de237590b6091746482d94fe084e89bb.bindTooltip(
+                `<div>
+                     City: Amritsar<br>State: Punjab<br>Territory: T117<br>Households: 101.7k<br>Customers: 194
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88621a65048e883b08e018fae30cf13e = L.circleMarker(
+                [31.6444, 74.8405],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.089621009335707, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_88621a65048e883b08e018fae30cf13e.bindTooltip(
+                `<div>
+                     City: Amritsar<br>State: Punjab<br>Territory: T118<br>Households: 66.9k<br>Customers: 197
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90f06cfcfd0c2b9476429349ff4b9914 = L.circleMarker(
+                [25.4402, 81.8678],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.63318042491699, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_90f06cfcfd0c2b9476429349ff4b9914.bindTooltip(
+                `<div>
+                     City: Prayagraj<br>State: Uttar Pradesh<br>Territory: T119<br>Households: 52.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7e02d98873e579d47658566719d57ce = L.circleMarker(
+                [25.4622, 81.8685],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.681032463861192, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b7e02d98873e579d47658566719d57ce.bindTooltip(
+                `<div>
+                     City: Prayagraj<br>State: Uttar Pradesh<br>Territory: T120<br>Households: 54.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c9e8af932999707dcef8ce93c42e39c = L.circleMarker(
+                [23.3855, 85.324],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.406015168310204, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2c9e8af932999707dcef8ce93c42e39c.bindTooltip(
+                `<div>
+                     City: Ranchi<br>State: Jharkhand<br>Territory: T121<br>Households: 116.9k<br>Customers: 354
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18e315bf9c1cd5790f17481371d16bb1 = L.circleMarker(
+                [23.3278, 85.2561],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.096567472328803, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_18e315bf9c1cd5790f17481371d16bb1.bindTooltip(
+                `<div>
+                     City: Ranchi<br>State: Jharkhand<br>Territory: T122<br>Households: 103.9k<br>Customers: 272
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f2ff6c6833cdafc74be2ee057ff9965 = L.circleMarker(
+                [10.9656, 76.9134],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3304818142065615, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8f2ff6c6833cdafc74be2ee057ff9965.bindTooltip(
+                `<div>
+                     City: Coimbatore<br>State: Tamil Nadu<br>Territory: T123<br>Households: 160.3k<br>Customers: 491
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1443d2f1744195e8d55d05f52bd93a1 = L.circleMarker(
+                [10.9615, 76.9761],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.815423684555495, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d1443d2f1744195e8d55d05f52bd93a1.bindTooltip(
+                `<div>
+                     City: Coimbatore<br>State: Tamil Nadu<br>Territory: T124<br>Households: 185.8k<br>Customers: 716
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05d5269325b3daf5ad41d93cd97a43e3 = L.circleMarker(
+                [11.0103, 77.0106],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.191338940966964, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_05d5269325b3daf5ad41d93cd97a43e3.bindTooltip(
+                `<div>
+                     City: Coimbatore<br>State: Tamil Nadu<br>Territory: T125<br>Households: 107.8k<br>Customers: 255
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5743282b88f8a4abc1768017f6add140 = L.circleMarker(
+                [10.9838, 76.9683],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.093028803476971, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5743282b88f8a4abc1768017f6add140.bindTooltip(
+                `<div>
+                     City: Coimbatore<br>State: Tamil Nadu<br>Territory: T126<br>Households: 148.5k<br>Customers: 483
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9565cd08ca3f88edee5ae7ac54ab6cbd = L.circleMarker(
+                [23.1286, 80.0206],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.455333881989093, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_9565cd08ca3f88edee5ae7ac54ab6cbd.bindTooltip(
+                `<div>
+                     City: Jabalpur<br>State: Madhya Pradesh<br>Territory: T127<br>Households: 79.4k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5bf385d041e6075cde6064302e30cde = L.circleMarker(
+                [23.1586, 80.0328],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.257346591481601, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a5bf385d041e6075cde6064302e30cde.bindTooltip(
+                `<div>
+                     City: Jabalpur<br>State: Madhya Pradesh<br>Territory: T128<br>Households: 72.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc0bc045284a63822c94ff5f9d6505c6 = L.circleMarker(
+                [26.2736, 78.2046],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.286607049870562, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_dc0bc045284a63822c94ff5f9d6505c6.bindTooltip(
+                `<div>
+                     City: Gwalior<br>State: Madhya Pradesh<br>Territory: T129<br>Households: 73.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3854814fd8d799bdb5a3d659a80cc5f1 = L.circleMarker(
+                [26.1602, 78.136],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.1937462394691565, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3854814fd8d799bdb5a3d659a80cc5f1.bindTooltip(
+                `<div>
+                     City: Gwalior<br>State: Madhya Pradesh<br>Territory: T130<br>Households: 107.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d692c7712f956db80ea0964850af0b7 = L.circleMarker(
+                [16.4661, 80.6977],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.794733192202055, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3d692c7712f956db80ea0964850af0b7.bindTooltip(
+                `<div>
+                     City: Vijayawada<br>State: Andhra Pradesh<br>Territory: T131<br>Households: 57.6k<br>Customers: 98
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b46c0f9f909e292b36b416512066da54 = L.circleMarker(
+                [16.5303, 80.6971],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.5425979167836705, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b46c0f9f909e292b36b416512066da54.bindTooltip(
+                `<div>
+                     City: Vijayawada<br>State: Andhra Pradesh<br>Territory: T132<br>Households: 50.2k<br>Customers: 184
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39d3623562a8627dcbe0f0c47e0f3958 = L.circleMarker(
+                [26.2592, 72.9874],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.695742752749559, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_39d3623562a8627dcbe0f0c47e0f3958.bindTooltip(
+                `<div>
+                     City: Jodhpur<br>State: Rajasthan<br>Territory: T133<br>Households: 88.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_182d2ded1f363c87afeabd9a19a80e4b = L.circleMarker(
+                [26.1947, 73.0411],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.626292872893749, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_182d2ded1f363c87afeabd9a19a80e4b.bindTooltip(
+                `<div>
+                     City: Jodhpur<br>State: Rajasthan<br>Territory: T134<br>Households: 52.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8085bcbf7662556353915d154355f6a8 = L.circleMarker(
+                [9.984, 78.0905],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.183300132670378, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8085bcbf7662556353915d154355f6a8.bindTooltip(
+                `<div>
+                     City: Madurai<br>State: Tamil Nadu<br>Territory: T135<br>Households: 70.0k<br>Customers: 82
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef56de012ea1bd6792085c2ff2c7ff44 = L.circleMarker(
+                [9.8707, 78.1372],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.147288270665544, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ef56de012ea1bd6792085c2ff2c7ff44.bindTooltip(
+                `<div>
+                     City: Madurai<br>State: Tamil Nadu<br>Territory: T136<br>Households: 68.8k<br>Customers: 253
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5daf624dff94c6a053bdec229a814a55 = L.circleMarker(
+                [21.2576, 81.6859],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.8987177379235853, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5daf624dff94c6a053bdec229a814a55.bindTooltip(
+                `<div>
+                     City: Raipur<br>State: Chhattisgarh<br>Territory: T137<br>Households: 60.8k<br>Customers: 211
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_396e0029604b58e946ef3c3a619b81e8 = L.circleMarker(
+                [21.2829, 81.6328],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.33589667773576, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_396e0029604b58e946ef3c3a619b81e8.bindTooltip(
+                `<div>
+                     City: Raipur<br>State: Chhattisgarh<br>Territory: T138<br>Households: 75.2k<br>Customers: 269
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a5cb5ee5d31c201b436689c0ab3a2dc = L.circleMarker(
+                [25.2109, 75.8316],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.655641738793912, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_7a5cb5ee5d31c201b436689c0ab3a2dc.bindTooltip(
+                `<div>
+                     City: Kota<br>State: Rajasthan<br>Territory: T139<br>Households: 86.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_718cecdf2927922b77d8a222944e2639 = L.circleMarker(
+                [25.2174, 75.914],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.458937625582473, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_718cecdf2927922b77d8a222944e2639.bindTooltip(
+                `<div>
+                     City: Kota<br>State: Rajasthan<br>Territory: T140<br>Households: 119.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59d12e3dc15a30757f8289957973a9f0 = L.circleMarker(
+                [26.1202, 91.7797],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.248809388804284, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_59d12e3dc15a30757f8289957973a9f0.bindTooltip(
+                `<div>
+                     City: Guwahati<br>State: Assam<br>Territory: T141<br>Households: 110.2k<br>Customers: 347
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d9913474a5daa38f086acf9dcf4385e = L.circleMarker(
+                [26.1892, 91.7098],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0816664705420855, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_5d9913474a5daa38f086acf9dcf4385e.bindTooltip(
+                `<div>
+                     City: Guwahati<br>State: Assam<br>Territory: T142<br>Households: 200.6k<br>Customers: 612
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31e2f5a8d9a95a3bbb6d2c16c71a44f0 = L.circleMarker(
+                [26.1423, 91.6967],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0551399702628155, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_31e2f5a8d9a95a3bbb6d2c16c71a44f0.bindTooltip(
+                `<div>
+                     City: Guwahati<br>State: Assam<br>Territory: T143<br>Households: 199.1k<br>Customers: 792
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_27e37c55687abbcb22e77b2b97407546 = L.circleMarker(
+                [26.2006, 91.6863],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.787918451395113, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_27e37c55687abbcb22e77b2b97407546.bindTooltip(
+                `<div>
+                     City: Guwahati<br>State: Assam<br>Territory: T144<br>Households: 134.0k<br>Customers: 119
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbb2397e24a39ac6f32fae7b1246e091 = L.circleMarker(
+                [30.6751, 76.7743],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.108093977994382, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bbb2397e24a39ac6f32fae7b1246e091.bindTooltip(
+                `<div>
+                     City: Chandigarh<br>State: Chandigarh<br>Territory: T145<br>Households: 202.1k<br>Customers: 699
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23349e1fa2b45dbb1f17626784e4ec89 = L.circleMarker(
+                [30.7578, 76.8089],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.108093977994382, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_23349e1fa2b45dbb1f17626784e4ec89.bindTooltip(
+                `<div>
+                     City: Chandigarh<br>State: Chandigarh<br>Territory: T146<br>Households: 202.1k<br>Customers: 520
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ea908528df3366ece177a8678605b40 = L.circleMarker(
+                [30.7744, 76.7324],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.738031021177909, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_6ea908528df3366ece177a8678605b40.bindTooltip(
+                `<div>
+                     City: Chandigarh<br>State: Chandigarh<br>Territory: T147<br>Households: 131.7k<br>Customers: 255
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f2dce0ad05068ac5716d8a188025d4c = L.circleMarker(
+                [30.7107, 76.7294],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.290404652692469, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_4f2dce0ad05068ac5716d8a188025d4c.bindTooltip(
+                `<div>
+                     City: Chandigarh<br>State: Chandigarh<br>Territory: T148<br>Households: 212.6k<br>Customers: 692
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b1af7cbacc470192b457dc1d69f1efb = L.circleMarker(
+                [12.3214, 76.6402],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.8177218337642147, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2b1af7cbacc470192b457dc1d69f1efb.bindTooltip(
+                `<div>
+                     City: Mysuru<br>State: Karnataka<br>Territory: T149<br>Households: 58.3k<br>Customers: 153
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb28be8ba552b06a084999a4b26d833b = L.circleMarker(
+                [12.3332, 76.5855],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.811444689487764, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bb28be8ba552b06a084999a4b26d833b.bindTooltip(
+                `<div>
+                     City: Mysuru<br>State: Karnataka<br>Territory: T150<br>Households: 92.6k<br>Customers: 294
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f713de5ba403b8f3d5eb4c32f2ec073 = L.circleMarker(
+                [8.5243, 76.8927],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.5106979363083917, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8f713de5ba403b8f3d5eb4c32f2ec073.bindTooltip(
+                `<div>
+                     City: Thiruvananthapuram<br>State: Kerala<br>Territory: T151<br>Households: 49.3k<br>Customers: 129
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8085c5c3c2543b468737bb0fc8b4e79a = L.circleMarker(
+                [8.5151, 76.9544],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.9654760117796704, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8085c5c3c2543b468737bb0fc8b4e79a.bindTooltip(
+                `<div>
+                     City: Thiruvananthapuram<br>State: Kerala<br>Territory: T152<br>Households: 62.9k<br>Customers: 98
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3bdee81ab67400faaf384111001d12fb = L.circleMarker(
+                [9.9195, 76.2488],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.090486584149215, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3bdee81ab67400faaf384111001d12fb.bindTooltip(
+                `<div>
+                     City: Kochi<br>State: Kerala<br>Territory: T153<br>Households: 201.1k<br>Customers: 457
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac24cc1f00c4734c717c4a04bf8800b6 = L.circleMarker(
+                [9.9407, 76.3157],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.054700782440045, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ac24cc1f00c4734c717c4a04bf8800b6.bindTooltip(
+                `<div>
+                     City: Kochi<br>State: Kerala<br>Territory: T154<br>Households: 102.2k<br>Customers: 271
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ba8dad7fec511588653ffceb45056fa = L.circleMarker(
+                [9.8743, 76.2641],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.790077719685635, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_6ba8dad7fec511588653ffceb45056fa.bindTooltip(
+                `<div>
+                     City: Kochi<br>State: Kerala<br>Territory: T155<br>Households: 134.1k<br>Customers: 396
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b5e5f7732ba4c40fae6bed56be363f0 = L.circleMarker(
+                [9.9565, 76.3263],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.41451279586191, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3b5e5f7732ba4c40fae6bed56be363f0.bindTooltip(
+                `<div>
+                     City: Kochi<br>State: Kerala<br>Territory: T156<br>Households: 219.9k<br>Customers: 359
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c45f8cb8bd9c09456b4f39d483818f92 = L.circleMarker(
+                [20.3272, 85.8154],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.06951674225463, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c45f8cb8bd9c09456b4f39d483818f92.bindTooltip(
+                `<div>
+                     City: Bhubaneswar<br>State: Odisha<br>Territory: T157<br>Households: 102.8k<br>Customers: 136
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c5e242f6995aff7e1996aaca3f25e3e = L.circleMarker(
+                [20.3252, 85.8057],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.682413907377263, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8c5e242f6995aff7e1996aaca3f25e3e.bindTooltip(
+                `<div>
+                     City: Bhubaneswar<br>State: Odisha<br>Territory: T158<br>Households: 87.7k<br>Customers: 188
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_136750bb21d36b6da591587c83e9ff99 = L.circleMarker(
+                [30.3645, 78.076],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.774934554525329, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_136750bb21d36b6da591587c83e9ff99.bindTooltip(
+                `<div>
+                     City: Dehradun<br>State: Uttarakhand<br>Territory: T159<br>Households: 91.2k<br>Customers: 63
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f694048c8979ef2da6165fba071206db = L.circleMarker(
+                [30.3314, 77.9923],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.438290172471491, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f694048c8979ef2da6165fba071206db.bindTooltip(
+                `<div>
+                     City: Dehradun<br>State: Uttarakhand<br>Territory: T160<br>Households: 118.3k<br>Customers: 219
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fd1f08cffebf3276513eeaf8acad53b = L.circleMarker(
+                [12.9013, 74.8796],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.174456493198102, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0fd1f08cffebf3276513eeaf8acad53b.bindTooltip(
+                `<div>
+                     City: Mangaluru<br>State: Karnataka<br>Territory: T161<br>Households: 107.1k<br>Customers: 176
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f918ac9794c0fc6fa722a1c52853637e = L.circleMarker(
+                [12.955, 74.8154],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.946517452134223, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f918ac9794c0fc6fa722a1c52853637e.bindTooltip(
+                `<div>
+                     City: Mangaluru<br>State: Karnataka<br>Territory: T162<br>Households: 62.3k<br>Customers: 215
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e84c715bdb6f2f424f0b164c3f3f7e13 = L.circleMarker(
+                [15.3202, 75.1439],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.5672117963473937, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_e84c715bdb6f2f424f0b164c3f3f7e13.bindTooltip(
+                `<div>
+                     City: Hubballi<br>State: Karnataka<br>Territory: T163<br>Households: 50.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dad2701f1e7fbaa476afa55f78c037f = L.circleMarker(
+                [15.3554, 75.0774],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.29243520626695, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3dad2701f1e7fbaa476afa55f78c037f.bindTooltip(
+                `<div>
+                     City: Hubballi<br>State: Karnataka<br>Territory: T164<br>Households: 73.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c05eee5f44691dc9bb07cf8760ba5ca5 = L.circleMarker(
+                [10.7748, 78.6905],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.764451699828638, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c05eee5f44691dc9bb07cf8760ba5ca5.bindTooltip(
+                `<div>
+                     City: Tiruchirappalli<br>State: Tamil Nadu<br>Territory: T165<br>Households: 90.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3a06d6f153d10998121391ae2bf68fe = L.circleMarker(
+                [10.7524, 78.7374],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.454356057317857, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d3a06d6f153d10998121391ae2bf68fe.bindTooltip(
+                `<div>
+                     City: Tiruchirappalli<br>State: Tamil Nadu<br>Territory: T166<br>Households: 119.0k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbd45aa8c5fb5039e26038eeaffe8127 = L.circleMarker(
+                [11.3043, 75.7476],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.954795656734998, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_bbd45aa8c5fb5039e26038eeaffe8127.bindTooltip(
+                `<div>
+                     City: Kozhikode<br>State: Kerala<br>Territory: T167<br>Households: 98.2k<br>Customers: 201
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4b1702cb080527ff24174dab1cab642 = L.circleMarker(
+                [11.2022, 75.8297],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.905124837953327, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f4b1702cb080527ff24174dab1cab642.bindTooltip(
+                `<div>
+                     City: Kozhikode<br>State: Kerala<br>Territory: T168<br>Households: 61.0k<br>Customers: 68
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f6b9ddbe9922bb56a5be9ff99326a82 = L.circleMarker(
+                [32.717, 74.855],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.769696007084728, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_9f6b9ddbe9922bb56a5be9ff99326a82.bindTooltip(
+                `<div>
+                     City: Jammu<br>State: Jammu and Kashmir<br>Territory: T169<br>Households: 91.0k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1439da4604168deb2283a74eb6571f21 = L.circleMarker(
+                [32.7068, 74.901],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.019960159204453, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_1439da4604168deb2283a74eb6571f21.bindTooltip(
+                `<div>
+                     City: Jammu<br>State: Jammu and Kashmir<br>Territory: T170<br>Households: 100.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_354b17e0de6baf6032c74b02aca3730a = L.circleMarker(
+                [24.5769, 73.7292],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.094114250780011, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_354b17e0de6baf6032c74b02aca3730a.bindTooltip(
+                `<div>
+                     City: Udaipur<br>State: Rajasthan<br>Territory: T171<br>Households: 103.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df4e0010e540babd26ad05aac8d52b7a = L.circleMarker(
+                [24.5892, 73.6601],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.3726843908080104, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_df4e0010e540babd26ad05aac8d52b7a.bindTooltip(
+                `<div>
+                     City: Udaipur<br>State: Rajasthan<br>Territory: T172<br>Households: 45.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3285adaeaecddc33427d1e5f0e42d46c = L.circleMarker(
+                [26.7861, 88.4425],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.392123885817164, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3285adaeaecddc33427d1e5f0e42d46c.bindTooltip(
+                `<div>
+                     City: Siliguri<br>State: West Bengal<br>Territory: T173<br>Households: 116.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b30bad36347150aa4235601a9348ac6d = L.circleMarker(
+                [26.7861, 88.4425],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.280770958600798, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b30bad36347150aa4235601a9348ac6d.bindTooltip(
+                `<div>
+                     City: Siliguri<br>State: West Bengal<br>Territory: T174<br>Households: 73.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8342dbfd5ca317e9037d7800a1afd0c0 = L.circleMarker(
+                [11.9019, 79.8547],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.286335345030997, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8342dbfd5ca317e9037d7800a1afd0c0.bindTooltip(
+                `<div>
+                     City: Puducherry<br>State: Puducherry<br>Territory: T175<br>Households: 43.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_654e935759628914d1fa13645929230b = L.circleMarker(
+                [31.1246, 77.2268],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.9453352950046283, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_654e935759628914d1fa13645929230b.bindTooltip(
+                `<div>
+                     City: Shimla<br>State: Himachal Pradesh<br>Territory: T176<br>Households: 34.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0c74a9faef640aca9451458a1c61b22 = L.circleMarker(
+                [15.4482, 73.863],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.5425979167836705, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_b0c74a9faef640aca9451458a1c61b22.bindTooltip(
+                `<div>
+                     City: Panaji<br>State: Goa<br>Territory: T177<br>Households: 50.2k<br>Customers: 127
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68da15f66c69e91d04b5a7a365bd1be7 = L.circleMarker(
+                [24.8677, 93.989],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.7782270974625125, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_68da15f66c69e91d04b5a7a365bd1be7.bindTooltip(
+                `<div>
+                     City: Imphal<br>State: Manipur<br>Territory: T178<br>Households: 57.1k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d00b7d684469a45cf4abca3a4ad0482 = L.circleMarker(
+                [25.5463, 91.8542],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.456877203488721, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0d00b7d684469a45cf4abca3a4ad0482.bindTooltip(
+                `<div>
+                     City: Shillong<br>State: Meghalaya<br>Territory: T179<br>Households: 47.8k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06379727915b16a7af49363d7ab92d01 = L.circleMarker(
+                [23.8291, 91.2491],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.086259872402193, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_06379727915b16a7af49363d7ab92d01.bindTooltip(
+                `<div>
+                     City: Agartala<br>State: Tripura<br>Territory: T180<br>Households: 38.1k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a1134c7aeef5ede928d351e376cec6c = L.circleMarker(
+                [27.3696, 88.5698],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.4241787336527865, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_8a1134c7aeef5ede928d351e376cec6c.bindTooltip(
+                `<div>
+                     City: Gangtok<br>State: Sikkim<br>Territory: T181<br>Households: 46.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a27eae2da931612e7a74f123fc5c5b75 = L.circleMarker(
+                [28.5791, 77.4382],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.142956348249516, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a27eae2da931612e7a74f123fc5c5b75.bindTooltip(
+                `<div>
+                     City: Noida<br>State: Uttar Pradesh<br>Territory: T182<br>Households: 105.8k<br>Customers: 443
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db66e368bff8b5e0ad2c2cae0c7b1a92 = L.circleMarker(
+                [28.5904, 77.3335],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.10122938431264, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_db66e368bff8b5e0ad2c2cae0c7b1a92.bindTooltip(
+                `<div>
+                     City: Noida<br>State: Uttar Pradesh<br>Territory: T183<br>Households: 148.9k<br>Customers: 259
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db76efac29757bdc4ac4bee7c9f89a89 = L.circleMarker(
+                [28.5586, 77.3804],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.230145226757205, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_db76efac29757bdc4ac4bee7c9f89a89.bindTooltip(
+                `<div>
+                     City: Noida<br>State: Uttar Pradesh<br>Territory: T184<br>Households: 209.1k<br>Customers: 588
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a281469372fdabaf9b93d4602eb313dd = L.circleMarker(
+                [28.557, 77.4228],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.913966520026977, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a281469372fdabaf9b93d4602eb313dd.bindTooltip(
+                `<div>
+                     City: Noida<br>State: Uttar Pradesh<br>Territory: T185<br>Households: 139.9k<br>Customers: 442
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_539d7853cc5e603f817403f7c4faf739 = L.circleMarker(
+                [28.4101, 76.9942],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.9833101206606365, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_539d7853cc5e603f817403f7c4faf739.bindTooltip(
+                `<div>
+                     City: Gurugram<br>State: Haryana<br>Territory: T186<br>Households: 143.2k<br>Customers: 469
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_778481617c6b4cb1f34a95149be21808 = L.circleMarker(
+                [28.4961, 77.0068],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.704476116744694, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_778481617c6b4cb1f34a95149be21808.bindTooltip(
+                `<div>
+                     City: Gurugram<br>State: Haryana<br>Territory: T187<br>Households: 179.8k<br>Customers: 382
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fcdbe17f266d468cb503078e7fc6a7db = L.circleMarker(
+                [28.4082, 76.9803],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.329165037789691, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_fcdbe17f266d468cb503078e7fc6a7db.bindTooltip(
+                `<div>
+                     City: Gurugram<br>State: Haryana<br>Territory: T188<br>Households: 113.6k<br>Customers: 325
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f553b21bb1839884328bca45f8e4c75 = L.circleMarker(
+                [28.4951, 77.0723],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.5612498809297, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3f553b21bb1839884328bca45f8e4c75.bindTooltip(
+                `<div>
+                     City: Gurugram<br>State: Haryana<br>Territory: T189<br>Households: 172.2k<br>Customers: 442
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a2a40cddb6c832aa3c6ca110a8648dc = L.circleMarker(
+                [17.9157, 79.6484],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.588175023601831, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_2a2a40cddb6c832aa3c6ca110a8648dc.bindTooltip(
+                `<div>
+                     City: Warangal<br>State: Telangana<br>Territory: T190<br>Households: 51.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9ab3620b6bcb22fabd971d17891a5c8 = L.circleMarker(
+                [17.9333, 79.6144],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0155946010522525, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_a9ab3620b6bcb22fabd971d17891a5c8.bindTooltip(
+                `<div>
+                     City: Warangal<br>State: Telangana<br>Territory: T191<br>Households: 64.5k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34823cb867ae268d4fa7590495ca0dd5 = L.circleMarker(
+                [15.8428, 74.4382],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.895510236156491, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_34823cb867ae268d4fa7590495ca0dd5.bindTooltip(
+                `<div>
+                     City: Belagavi<br>State: Karnataka<br>Territory: T192<br>Households: 60.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f38c91708209bbdd865b2a6bc673c4a6 = L.circleMarker(
+                [15.8716, 74.4908],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0743097574926725, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_f38c91708209bbdd865b2a6bc673c4a6.bindTooltip(
+                `<div>
+                     City: Belagavi<br>State: Karnataka<br>Territory: T193<br>Households: 66.4k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_782fa17cd1aa991aff99f19cd1caae6c = L.circleMarker(
+                [31.3188, 75.5799],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.704726710568541, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_782fa17cd1aa991aff99f19cd1caae6c.bindTooltip(
+                `<div>
+                     City: Jalandhar<br>State: Punjab<br>Territory: T194<br>Households: 54.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0827c41b89cef5b709cb1ebcb160d86f = L.circleMarker(
+                [31.3364, 75.6075],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.8373546489791295, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_0827c41b89cef5b709cb1ebcb160d86f.bindTooltip(
+                `<div>
+                     City: Jalandhar<br>State: Punjab<br>Territory: T195<br>Households: 93.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_092f86eeaeec5018265b6917a5080359 = L.circleMarker(
+                [28.3801, 79.477],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.959838707054898, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_092f86eeaeec5018265b6917a5080359.bindTooltip(
+                `<div>
+                     City: Bareilly<br>State: Uttar Pradesh<br>Territory: T196<br>Households: 98.4k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08bd92fbf3bdcb00d9f991f23cbe0673 = L.circleMarker(
+                [28.3999, 79.4896],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.352569476429054, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_08bd92fbf3bdcb00d9f991f23cbe0673.bindTooltip(
+                `<div>
+                     City: Bareilly<br>State: Uttar Pradesh<br>Territory: T197<br>Households: 114.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6c3f36152b5feeacf84b5e6b8f74a11 = L.circleMarker(
+                [20.4583, 85.9379],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.421538193886829, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_d6c3f36152b5feeacf84b5e6b8f74a11.bindTooltip(
+                `<div>
+                     City: Cuttack<br>State: Odisha<br>Territory: T198<br>Households: 78.2k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89ddcecb1c0bacf4633f468e51b225d0 = L.circleMarker(
+                [20.4292, 85.8938],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.039841267341661, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_89ddcecb1c0bacf4633f468e51b225d0.bindTooltip(
+                `<div>
+                     City: Cuttack<br>State: Odisha<br>Territory: T199<br>Households: 101.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6df119ad8473e919c89155eb57700e7d = L.circleMarker(
+                [16.7525, 74.2767],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.748684028233506, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_6df119ad8473e919c89155eb57700e7d.bindTooltip(
+                `<div>
+                     City: Kolhapur<br>State: Maharashtra<br>Territory: T200<br>Households: 90.2k<br>Customers: 170
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_948bf36f02df5da90f0d18794662fbea = L.circleMarker(
+                [16.7252, 74.2907],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.263078946776307, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_948bf36f02df5da90f0d18794662fbea.bindTooltip(
+                `<div>
+                     City: Kolhapur<br>State: Maharashtra<br>Territory: T201<br>Households: 110.8k<br>Customers: 89
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c55045030140b2acb5f2185e95f6a336 = L.circleMarker(
+                [26.4319, 74.6568],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.8548204847240397, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c55045030140b2acb5f2185e95f6a336.bindTooltip(
+                `<div>
+                     City: Ajmer<br>State: Rajasthan<br>Territory: T202<br>Households: 32.6k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a25f175e4ae10294c4d18d653dac6e8 = L.circleMarker(
+                [21.8063, 72.1137],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.784838173555112, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_4a25f175e4ae10294c4d18d653dac6e8.bindTooltip(
+                `<div>
+                     City: Bhavnagar<br>State: Gujarat<br>Territory: T203<br>Households: 57.3k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_299847f9d3ab6feafe9f85dac5e16a0e = L.circleMarker(
+                [13.6685, 79.4402],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.2365104665364517, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_299847f9d3ab6feafe9f85dac5e16a0e.bindTooltip(
+                `<div>
+                     City: Tirupati<br>State: Andhra Pradesh<br>Territory: T204<br>Households: 41.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_258290f7c9ba9172a79daa123347b0f1 = L.circleMarker(
+                [11.68, 78.0937],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.843826218756514, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_258290f7c9ba9172a79daa123347b0f1.bindTooltip(
+                `<div>
+                     City: Salem<br>State: Tamil Nadu<br>Territory: T205<br>Households: 59.1k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5a728287a3cbdaeba6e78192d7cbe14 = L.circleMarker(
+                [11.673, 78.1303],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.519402615390667, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_c5a728287a3cbdaeba6e78192d7cbe14.bindTooltip(
+                `<div>
+                     City: Salem<br>State: Tamil Nadu<br>Territory: T206<br>Households: 81.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba96ab93ec05368f5d4695faa198b5d5 = L.circleMarker(
+                [10.5767, 76.213],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.530452516029718, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_ba96ab93ec05368f5d4695faa198b5d5.bindTooltip(
+                `<div>
+                     City: Thrissur<br>State: Kerala<br>Territory: T207<br>Households: 82.1k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ff2483994fb8aff589d4981418312a4 = L.circleMarker(
+                [10.5116, 76.1696],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.7080992435478315, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_3ff2483994fb8aff589d4981418312a4.bindTooltip(
+                `<div>
+                     City: Thrissur<br>State: Kerala<br>Territory: T208<br>Households: 55.0k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_029934ad0cf85f801b4a53177520b98e = L.circleMarker(
+                [22.825, 86.1862],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.664014192112252, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_029934ad0cf85f801b4a53177520b98e.bindTooltip(
+                `<div>
+                     City: Jamshedpur<br>State: Jharkhand<br>Territory: T209<br>Households: 53.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_171f3eced49191050d26bf70aecc5084 = L.circleMarker(
+                [22.7507, 86.199],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.731621631409058, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_171f3eced49191050d26bf70aecc5084.bindTooltip(
+                `<div>
+                     City: Jamshedpur<br>State: Jharkhand<br>Territory: T210<br>Households: 55.7k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29c11a598edbd341b49b6cb39a55c27c = L.circleMarker(
+                [12.9699, 79.1878],
+                {"bubblingMouseEvents": true, "color": "#0072B2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0072B2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.4604912945996555, "stroke": true, "weight": 1}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+        
+    
+            circle_marker_29c11a598edbd341b49b6cb39a55c27c.bindTooltip(
+                `<div>
+                     City: Vellore<br>State: Tamil Nadu<br>Territory: T211<br>Households: 47.9k<br>Customers: 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_88fe34d0afac83c6335b424e9902e164_layers = {
+                base_layers : {
+                    "Esri World Street Map" : tile_layer_c86a036bc28d4ef7b04a8afb172cb116,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_88fe34d0afac83c6335b424e9902e164 = L.control.layers(
+                layer_control_88fe34d0afac83c6335b424e9902e164_layers.base_layers,
+                layer_control_88fe34d0afac83c6335b424e9902e164_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_1fd7ec6e43ef1c6c5c998ec90dc502a4);
+
+        
+</script>
+</html>
